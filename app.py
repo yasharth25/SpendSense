@@ -101,7 +101,6 @@ except Exception as e: st.error(str(e)); st.stop()
 with st.sidebar:
     st.markdown("## 💸 SpendSense")
     st.caption("AI FINANCIAL INTELLIGENCE")
-    page=st.radio("NAVIGATION",["Overview","Transactions","AI Categorizer","Anomaly Detection","Forecasting","Subscriptions","Insights"])
     st.divider()
     up=st.file_uploader("Import transactions (CSV)",type=["csv"],help="Required: date, description, amount. Optional: category, payment_method.")
     if up:
@@ -114,6 +113,16 @@ with st.sidebar:
 
 st.markdown("""<div class="hero"><div class="kicker">PERSONAL FINANCE • MACHINE LEARNING</div>
 <div class="hero-title">SpendSense ✦</div><div class="hero-sub">See where your money goes. Detect what feels off. Make smarter decisions.</div></div>""",unsafe_allow_html=True)
+
+st.markdown("""<style>
+div[role="radiogroup"]{display:flex;flex-wrap:wrap;gap:10px;padding:10px 0 18px 0}
+div[role="radiogroup"] label{background:linear-gradient(145deg,#192c46,#142238);border:1px solid #304967;border-radius:12px;padding:10px 16px!important;min-height:42px;cursor:pointer;transition:all .15s ease}
+div[role="radiogroup"] label:hover{border-color:#6fe0c8;background:#1b3a4a}
+div[role="radiogroup"] label:has(input:checked){background:linear-gradient(120deg,#174d4a,#1d3d55);border:1px solid #6fe0c8;box-shadow:0 0 0 1px rgba(111,224,200,.15)}
+div[role="radiogroup"] label p{color:#e8f2ff;font-weight:700;font-size:13px}
+</style>""",unsafe_allow_html=True)
+pages=["Overview","Transactions","AI Categorizer","Anomaly Detection","Forecasting","Subscriptions","Insights"]
+page=st.radio("NAVIGATION",pages,horizontal=True,label_visibility="collapsed",key="top_navigation")
 
 total=df.amount.sum(); month_now=pd.Timestamp.today().to_period("M")
 monthly=df.assign(month=df.date.dt.to_period("M")).groupby("month").amount.sum().sort_index()
@@ -133,8 +142,8 @@ if page=="Overview":
     left,right=st.columns([1.4,1])
     with left:
         st.markdown("### Spending over time")
-        daily=df.groupby(df.date.dt.date,as_index=False).amount.sum()
-        f=px.area(daily,x="date",y="amount",color_discrete_sequence=["#6fe0c8"])
+        daily=df.assign(day=df.date.dt.date).groupby("day",as_index=False).amount.sum()
+        f=px.area(daily,x="day",y="amount",color_discrete_sequence=["#6fe0c8"])
         f.update_traces(line_width=2,fillcolor="rgba(111,224,200,.13)")
         st.plotly_chart(style(f,340),use_container_width=True)
     with right:
