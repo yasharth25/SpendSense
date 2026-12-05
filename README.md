@@ -22,8 +22,8 @@ streamlit run app.py
 ## CSV schema
 Required columns: `date`, `description`, `amount`. Optional: `category`, `payment_method`.
 
-## Deploy
-Deploy `app.py` from this repository using https://spendsensemodel.streamlit.app/
+## Live Demo
+[Open SpendSense](https://spendsensemodel.streamlit.app/)
 
 ## ML caveats
 The classifier is a starter model trained on a small curated keyword corpus. Isolation Forest flags are review prompts, not fraud verdicts. Forecasting is a baseline linear trend that requires evaluation against historical data before financial decisions.
